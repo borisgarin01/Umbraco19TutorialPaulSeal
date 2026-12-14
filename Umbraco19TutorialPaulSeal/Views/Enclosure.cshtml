@@ -1,0 +1,19 @@
+﻿@inherits UmbracoViewPage<Enclosure>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>@Model.Name</title>
+</head>
+<body>
+    <h1>@Model.Name</h1>
+    <h2>Animals</h2>
+    <ul>
+        @foreach (Animal animal in Model.Children<Animal>())
+        {
+            <li><a href="@animal.Url()">@animal.Name</a></li>
+        }
+    </ul>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "iisSettings": {
+    "iis": {
+      "applicationUrl": "https://umbraco19tutorialpaulseal.local",
+      "sslPort": 0
+    }
+  },
+  "profiles": {
+    "IIS": {
+      "commandName": "IIS",
+      "launchBrowser": true,
+      "launchUrl": "https://umbraco19tutorialpaulseal.local",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

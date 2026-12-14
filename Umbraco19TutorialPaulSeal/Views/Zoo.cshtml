@@ -1,0 +1,22 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@Model.Name</title>
+</head>
+<body>
+    <h1>@Model.Name</h1>
+    <h2>Enclosures</h2>
+    <ul>
+        @foreach (IPublishedContent enclosure in Model.Children())
+        {
+            <li><a href="@enclosure.Url()">@enclosure.Name</a></li>
+        }
+    </ul>
+</body>
+</html>
