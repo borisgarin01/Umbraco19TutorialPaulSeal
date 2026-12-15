@@ -1,4 +1,8 @@
 ﻿@inherits UmbracoViewPage<Enclosure>
+@{
+    var navItems = Model.Root().Children<Enclosure>().Where(x => !x.UmbracoNaviHide);
+    var animalsNotCurrentlyAsleep = Model.Children<Animal>().Where(a => !a.CurrentlyAsleep);
+}
 
 <!DOCTYPE html>
 <html>
@@ -7,10 +11,18 @@
     <title>@Model.Name</title>
 </head>
 <body>
+    <nav class="zoo-nav" aria-label="Main">
+        <ul>
+            @foreach (IPublishedContent navItem in navItems)
+            {
+                <li><a href="@navItem.Url()">@navItem.Name</a></li>
+            }
+        </ul>
+    </nav>
     <h1>@Model.Name</h1>
     <h2>Animals</h2>
     <ul>
-        @foreach (Animal animal in Model.Children<Animal>())
+        @foreach (Animal animal in animalsNotCurrentlyAsleep)
         {
             <li><a href="@animal.Url()">@animal.Name</a></li>
         }

@@ -32,7 +32,20 @@
     }
     @if (Model.CurrentlyAsleep)
     {
-        <p>Currently asleep</p>
+        <p>Shh. Do not disturb.</p>
+    }
+    
+    @if (!string.IsNullOrWhiteSpace(Model.Portrait))
+    {
+        <img src="@Model.Portrait" alt="@Model.AnimalPhotoAltText" />
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.Square))
+    {
+        <img src="@Model.Square" alt="@Model.AnimalPhotoAltText" />
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.Wide))
+    {
+        <img src="@Model.Wide" alt="@Model.AnimalPhotoAltText" />
     }
 </body>
 </html>
