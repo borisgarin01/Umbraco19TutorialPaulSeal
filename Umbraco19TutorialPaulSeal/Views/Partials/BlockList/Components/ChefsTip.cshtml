@@ -1,0 +1,15 @@
+@using Umbraco19TutorialPaulSeal.Models.ElementTypes
+@using Umbraco19TutorialPaulSeal.Models.ElementTypes.Settings
+
+@inherits UmbracoViewPage<BlockListItem<ChefsTip, ChefsTipSettings>>
+@{
+    ChefsTip content = Model.Content as ChefsTip;
+    ChefsTipSettings settings = Model.Settings as ChefsTipSettings;
+    bool highlighted = settings?.Highlighted is true;
+    string tipClass = highlighted ? "tip tip--highlighted" : "tip";
+}
+
+@if (content is not null)
+{
+    <p class="@tipClass"><strong>Chef's tip:</strong> @content.Tip</p>
+}

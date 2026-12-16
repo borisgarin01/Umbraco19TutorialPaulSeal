@@ -13,7 +13,7 @@
     <h1>@Model.Name</h1>
     <h2>Enclosures</h2>
     <ul>
-        @foreach (IPublishedContent enclosure in Model.Children())
+        @foreach (IPublishedContent enclosure in Model.Children<Enclosure>().Where(e => !e.UmbracoNaviHide))
         {
             <li><a href="@enclosure.Url()">@enclosure.Name</a></li>
         }
